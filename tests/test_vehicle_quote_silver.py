@@ -50,9 +50,10 @@ def test_vehicle_quote_silver(tb):
         page.textbox(id="startdate").verify(True, prop="Visible")
 
     with tb.step("Enter Product Data"):
-        # The sample app rejects start dates that are too close or in the past, so the
-        # date is calculated: 60 days from today stays valid whenever the test runs.
-        start_date = (date.today() + timedelta(days=60)).strftime("%m/%d/%Y")
+        # The sample app only accepts a start date a while ahead (not in the past, not too
+        # close, not too far out). 90 days from today sits in the middle of that window,
+        # so the date stays valid whenever the test runs.
+        start_date = (date.today() + timedelta(days=90)).strftime("%m/%d/%Y")
         page.textbox(id="startdate").input(start_date)
         page.combobox(id="insurancesum").input("3.000.000,00")
         page.combobox(id="meritrating").input("Super Bonus")
