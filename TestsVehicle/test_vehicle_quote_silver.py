@@ -8,6 +8,8 @@ Locators use the sample app's usual ids and are not verified against the live pa
 If a step fails with NotFound, run `tx open <url>` and `tx scan` on that screen.
 """
 
+from datetime import date, timedelta
+
 START_URL = "https://sampleapp.tricentis.com/101/index.php"
 
 
@@ -48,7 +50,10 @@ def test_vehicle_quote_silver(tb):
         page.textbox(id="startdate").verify(True, prop="Visible")
 
     with tb.step("Enter Product Data"):
-        page.textbox(id="startdate").input("01/01/2027")
+        # The sample app rejects start dates that are too close or in the past, so the
+        # date is calculated: 60 days from today stays valid whenever the test runs.
+        start_date = (date.today() + timedelta(days=60)).strftime("%m/%d/%Y")
+        page.textbox(id="startdate").input(start_date)
         page.combobox(id="insurancesum").input("3.000.000,00")
         page.combobox(id="meritrating").input("Super Bonus")
         page.combobox(id="damageinsurance").input("Full Coverage")
