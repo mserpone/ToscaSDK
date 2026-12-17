@@ -2,7 +2,7 @@
 
 Settings come from environment variables, so no address or credential is stored in the repo:
 
-    FIORI_URL        launchpad address of the SAP S/4HANA system under test
+    FIORI_URL        launchpad address; defaults to the sapdemo21 system below
     FIORI_USER       test user (needs finance / R2R roles)
     FIORI_PASSWORD   password of the test user
     FIORI_CLIENT     optional SAP client, left out when empty
@@ -18,6 +18,10 @@ import os
 
 import pytest
 from tricentis_automation import Secret
+
+DEFAULT_FIORI_URL = (
+    "https://sapdemo21.tricentis.com:44301/sap/bc/ui5_ui5/ui2/ushell/shells/abap/FioriLaunchpad.html"
+)
 
 
 def setting(name, required=True):
@@ -35,7 +39,7 @@ def require_data_changes():
 
 def login(tb):
     """Open the Fiori launchpad and log in. Returns the page."""
-    tb.open(setting("FIORI_URL"))
+    tb.open(os.environ.get("FIORI_URL") or DEFAULT_FIORI_URL)
     page = tb.web.page()
     page.textbox(id="USERNAME_FIELD-inner").input(setting("FIORI_USER"))
     setting("FIORI_PASSWORD")  # skip the test early when the password is not set
