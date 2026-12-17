@@ -39,10 +39,12 @@ def require_data_changes():
 
 def login(tb):
     """Open the Fiori launchpad and log in. Returns the page."""
+    # Check the settings first, so a missing one skips the test before any browser opens.
+    user = setting("FIORI_USER")
+    setting("FIORI_PASSWORD")
     tb.open(os.environ.get("FIORI_URL") or DEFAULT_FIORI_URL)
     page = tb.web.page()
-    page.textbox(id="USERNAME_FIELD-inner").input(setting("FIORI_USER"))
-    setting("FIORI_PASSWORD")  # skip the test early when the password is not set
+    page.textbox(id="USERNAME_FIELD-inner").input(user)
     page.textbox(id="PASSWORD_FIELD-inner").input(Secret.from_env("FIORI_PASSWORD"))
     client = setting("FIORI_CLIENT", required=False)
     if client:
