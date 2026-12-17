@@ -1,1 +1,1 @@
-tricentis-automation-sdk==0.4.970
+tricentis-automation-sdk==0.5.1567
