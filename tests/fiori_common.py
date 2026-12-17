@@ -27,7 +27,8 @@ DEFAULT_FIORI_URL = (
 def setting(name, required=True):
     value = os.environ.get(name, "")
     if required and not value:
-        pytest.skip(f"Environment variable {name} is not set")
+        # Fail, not skip: a skipped test can show as passed in a run report.
+        pytest.fail(f"Environment variable {name} is not set for this run", pytrace=False)
     return value
 
 
