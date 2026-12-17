@@ -1,59 +1,68 @@
-"""TC-93 Reset Cleared Items.
+"""TC-93 Reset Cleared Items (CHANGES DATA).
 
 qTest: project 251591 (Tricentis One Testing), TC-93.
-Resets cleared items of a G/L account.
 
-THIS TEST CHANGES DATA: it resets a cleared document and posts a reversal. It is skipped
-unless FIORI_ALLOW_DATA_CHANGES=1 is set for the run.
+Scenario: in "Reset Cleared Items" the user filters company code 1710, fiscal year of the clearing
+journal entry = the current year and posting date = the first day of the current month, chooses Go,
+selects the first line item, chooses "Reset and Reverse", enters the reversal reason
+"P1 MANUAL DATA ENTRY ERROR" and confirms. The message "Document [number] was posted in company
+code 1710" is shown and confirmed.
 
-Test data: company code 1710, fiscal year of clearing journal entry = current year,
-posting date = first day of the current month, reversal reason 'P1 MANUAL DATA ENTRY
-ERROR'. Date format below is MM/DD/YYYY; change it if the test user's profile differs.
-Locators are unverified (see fiori_common.py).
+This test changes SAP data: it is skipped unless FIORI_ALLOW_DATA_CHANGES=1.
+
+STATUS: UNVERIFIED. On sapdemo21 (checked 2026-12-17 with user03) the app
+(intent ClearingAccountingDocument-resetClearedItems) stays on its loading spinner for over a minute,
+so the filter, button and dialog names below come from the manual test and the pack's naming rules,
+not from a scan. Scan the app once it loads and adjust the names before running with data changes on.
 """
-from datetime import date
+import datetime
+import re
 
-from fiori_common import choose_go, login, open_app, require_data_changes, sign_out
+from fiori_common import INTENT_RESET_CLEARED_ITEMS, login, require_data_changes, sign_out
+
+COMPANY_CODE = "1710"
+REVERSAL_REASON = "P1 MANUAL DATA ENTRY ERROR"
 
 
 def test_reset_cleared_items(tb):
-    require_data_changes()
-    today = date.today()
-    first_of_month = today.replace(day=1).strftime("%m/%d/%Y")
+    """TC-93 Reset Cleared Items
 
-    with tb.step("Open the launchpad and log in"):
-        page = login(tb)
+    Reset and reverse the first cleared line item of company code 1710 (clearing fiscal year this year, posting date first of this month) with reversal reason P1 and confirm the posting message. Changes data.
+    """
+    require_data_changes()  # skip first: nothing is opened for a run that may not change data
 
-    with tb.step("Open the app 'Reset Cleared Items'"):
-        open_app(page, "Reset Cleared Items")
-        for label in ["Company Code", "Fiscal Year of Clearing Journal Entry", "Posting Date"]:
-            page.element(text=label, visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Log in as the test user"):
+        f = login(tb)
+        page = tb.web.page()
 
-    with tb.step("Enter the filters and choose Go"):
-        page.textbox(css="input[aria-label='Company Code']").input("1710")
-        page.textbox(css="input[aria-label='Fiscal Year of Clearing Journal Entry']").input(str(today.year))
-        page.textbox(css="input[aria-label='Posting Date']").input(first_of_month)
-        choose_go(page)
-        # At least one cleared line item is listed.
-        page.element(css="tr[role='row'] [role='checkbox'], tbody tr", visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Open the app 'Reset Cleared Items'"):
+        f.open_app(INTENT_RESET_CLEARED_ITEMS, fresh=True, timeout=180000)
+        assert f.page_title() == "Reset Cleared Items"
 
-    with tb.step("Select the first line item"):
-        page.element(css="tbody tr [role='checkbox']", visible=True, index=1).click()
-        page.element(css="button:has-text('Reset and Reverse')", visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Filter: company code 1710, clearing fiscal year this year, posting date first day of this month"):
+        today = datetime.date.today()
+        f.field("Company Code").set(COMPANY_CODE)
+        f.field("Fiscal Year of Clearing Journal Entry").set(str(today.year))
+        f.field("Posting Date").set(today.replace(day=1).strftime("%d.%m.%Y"))  # the user's date format
+        f.go()
 
-    with tb.step("Choose 'Reset and Reverse'"):
-        page.element(css="button:has-text('Reset and Reverse')", visible=True, index=1).click()
-        page.element(text="Reversal Reason", visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("At least one line item is found"):
+        items = f.virtual_grid("Line Items")
+        assert items.count() >= 1, "no cleared line item found for the filter"
 
-    with tb.step("Select the reversal reason and choose OK"):
-        page.combobox(css="input[aria-label='Reversal Reason']").input("P1 MANUAL DATA ENTRY ERROR")
-        page.element(css="button:has-text('OK')", visible=True, index=1).click()
+    with tb.group("Select the first line item and choose 'Reset and Reverse'"):
+        items.select(1)
+        f.action("Reset and Reverse").click()
 
-    with tb.step("The success message reads 'Document [number] was posted in company code 1710'"):
-        # The document number differs per run, so only the fixed part of the message is checked.
-        page.element(text="was posted in company code 1710", visible=True, index=1).verify(
-            True, prop="Visible", timeout=30000)
-        page.element(css="button:has-text('OK')", visible=True, index=1).click()
+    with tb.group("Enter the reversal reason and confirm"):
+        dialog = f.dialog("Reset and Reverse")
+        dialog.field("Reversal Reason").set(REVERSAL_REASON)
+        dialog.action("OK").click()
 
-    with tb.step("Sign out"):
-        sign_out(page)
+    with tb.group("The message 'Document ... was posted in company code 1710' is shown; confirm it"):
+        message = f.dialog("Success").read()
+        assert re.search(rf"Document \d+ was posted in company code {COMPANY_CODE}", message), message
+        f.dialog("Success").action("OK").click()
+
+    with tb.group("Sign out"):
+        sign_out(tb, f)

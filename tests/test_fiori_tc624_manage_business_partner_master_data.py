@@ -1,50 +1,65 @@
-"""TC-624 Manage Business Partner Master Data.
+"""TC-624 Manage Business Partner Master Data (CHANGES DATA).
 
 qTest: project 251591 (Tricentis One Testing), TC-624.
-Finds a business partner and adds a business partner role to it.
 
-THIS TEST CHANGES DATA: it adds role TR0152 to business partner 55555, and the role stays
-on the partner. It is skipped unless FIORI_ALLOW_DATA_CHANGES=1 is set for the run.
+Scenario: in "Manage Business Partner Master Data" the user searches business partner 55555
+(Risk BP), opens its object page, goes to the Roles tab, switches to edit mode, creates a role
+TR0152 and saves; the role then appears in the Roles list.
 
-Test data: business partner 55555 (Risk BP), business partner role TR0152.
-Locators are unverified (see fiori_common.py).
+This test changes SAP data: it is skipped unless FIORI_ALLOW_DATA_CHANGES=1.
+
+STATUS: PARTLY VERIFIED. Verified live on sapdemo21 (intent BusinessPartner-manage): the list page, its
+filters (Business Partner, Role, ...) and the result table "Business Partners". NOT verified: the
+object page, the Roles tab, Edit, Create and Save, because business partner 55555 ("Risk BP") does not
+exist on this system (Business Partner = 55555 and a search for "Risk" both return "No data found").
+The names below come from the pack's object page rules; scan the object page of an existing partner
+and adjust them before running with data changes on.
 """
-from fiori_common import choose_go, login, open_app, require_data_changes, sign_out
+from fiori_common import INTENT_BUSINESS_PARTNER, login, require_data_changes, sign_out
 
 BUSINESS_PARTNER = "55555"
 ROLE = "TR0152"
 
 
-def test_add_role_to_business_partner(tb):
-    require_data_changes()
+def test_manage_business_partner_add_role(tb):
+    """TC-624 Manage Business Partner Master Data
 
-    with tb.step("Open the launchpad and log in"):
-        page = login(tb)
+    Open business partner 55555 in Manage Business Partner Master Data, add the role TR0152 on the Roles tab, save and check the role is listed. Changes data.
+    """
+    require_data_changes()  # skip first: nothing is opened for a run that may not change data
 
-    with tb.step("Open the app 'Manage Business Partner Master Data'"):
-        open_app(page, "Manage Business Partner Master Data")
-        page.element(text="Business Partner", visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Log in as the test user"):
+        f = login(tb)
+        page = tb.web.page()
 
-    with tb.step("Search for business partner 55555"):
-        page.textbox(css="input[aria-label='Business Partner']").input(BUSINESS_PARTNER)
-        choose_go(page)
-        page.element(text=BUSINESS_PARTNER, visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Open the app 'Manage Business Partner Master Data'"):
+        f.open_app(INTENT_BUSINESS_PARTNER, fresh=True, timeout=120000)
+        assert f.page_title() == "Business Partner"
 
-    with tb.step("Open the object page of business partner 55555"):
-        page.element(text=BUSINESS_PARTNER, visible=True, index=1).click()
-        page.element(text="Roles", visible=True, index=1).verify(True, prop="Visible")
+    with tb.group("Search business partner 55555 and open its object page"):
+        f.field("Business Partner").set(BUSINESS_PARTNER)
+        f.go()
+        partners = f.growing_table("Business Partners")
+        assert partners.count() == 1, f"business partner {BUSINESS_PARTNER} not found"
+        partners.row(where={"Business Partner": BUSINESS_PARTNER}).open()
+        f.wait_ready()
 
-    with tb.step("Open the Roles tab and choose Edit"):
-        page.element(text="Roles", visible=True, index=1).click()
-        page.element(css="button:has-text('Edit')", visible=True, index=1).click()
+    with tb.group("Open the Roles tab and choose Edit"):
+        f.section("Roles").open()
+        f.action("Edit").click()
+        f.wait_ready()
 
-    with tb.step("In the Roles list choose Create"):
-        page.element(css="button:has-text('Create')", visible=True, index=1).click()
+    with tb.group("Create the role TR0152"):
+        roles = f.editable_table("Roles")
+        roles.add_row({"Business Partner Role": ROLE})
 
-    with tb.step("Enter Business Partner Role TR0152 and choose Save"):
-        page.textbox(css="input[aria-label='Business Partner Role']").input(ROLE)
-        page.element(css="button:has-text('Save')", visible=True, index=1).click()
-        page.element(text=ROLE, visible=True, index=1).verify(True, prop="Visible", timeout=30000)
+    with tb.group("Save"):
+        f.save()
 
-    with tb.step("Sign out"):
-        sign_out(page)
+    with tb.group("The role TR0152 appears in the Roles list"):
+        f.section("Roles").open()
+        roles = f.growing_table("Roles")
+        assert roles.find(ROLE), f"role {ROLE} is not listed after saving"
+
+    with tb.group("Sign out"):
+        sign_out(tb, f)

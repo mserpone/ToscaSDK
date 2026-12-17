@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "framework": "pytest",
+  "generator": "tx 0.5.1567",
+  "paths": [
+    "tests"
+  ],
+  "tests": [
+    {
+      "id": "tests/test_fiori_tc624_manage_business_partner_master_data.py::test_manage_business_partner_add_role",
+      "file": "tests/test_fiori_tc624_manage_business_partner_master_data.py",
+      "path": "tests",
+      "name": "TC-624 Manage Business Partner Master Data",
+      "description": "Open business partner 55555 in Manage Business Partner Master Data, add the role TR0152 on the Roles tab, save and check the role is listed. Changes data.",
+      "tags": [],
+      "steps": [
+        "Require data changes",
+        "Log in as the test user",
+        "Open the app 'Manage Business Partner Master Data'",
+        "Search business partner 55555 and open its object page",
+        "Open the Roles tab and choose Edit",
+        "Create the role TR0152",
+        "Save",
+        "The role TR0152 appears in the Roles list",
+        "Sign out"
+      ],
+      "sha": "4c4c6fac64f3936e5df0194d8fb2109378be85d2"
+    },
+    {
+      "id": "tests/test_fiori_tc82_display_document_flow.py::test_display_document_flow_as_t_accounts",
+      "file": "tests/test_fiori_tc82_display_document_flow.py",
+      "path": "tests",
+      "name": "TC-82 Display Document Flow",
+      "description": "Find journal entry 100000005 in Display Document Flow by document number and by journal entry selection, show it as T-accounts and check the four ledgers 0L, 0C, 0E and 2L.",
+      "tags": [],
+      "steps": [
+        "Log in as the test user",
+        "Open the app 'Display Document Flow'",
+        "Search document number 100000005 with 'All Document Types' and select the document",
+        "Open the Journal Entry selection: company code, fiscal year, journal entry, Go",
+        "The journal entry is listed once per ledger",
+        "Select the 0L row and choose Go",
+        "Tick Select All and choose 'Display as T-Accounts'",
+        "Note the number of entries shown",
+        "The ledgers listed are 0L, 0C, 0E, 2L (M1 and L1 also accepted)",
+        "Sign out"
+      ],
+      "sha": "8ab837f25524cf858d7ddb386204b65af7525187"
+    },
+    {
+      "id": "tests/test_fiori_tc85_automatic_account_determination.py::test_automatic_account_determination_tax_accounts",
+      "file": "tests/test_fiori_tc85_automatic_account_determination.py",
+      "path": "tests",
+      "name": "TC-85 Automatic Account Determination",
+      "description": "Walk the Automatic Account Determination wizard for the process Define Tax Accounts (transaction group %TX, key VST, chart YCOA), select all account assignments and review them.",
+      "tags": [],
+      "steps": [
+        "Log in as the test user",
+        "Open the app 'Automatic Account Determination'",
+        "Step 1: Area, Subarea and Process",
+        "Step 2: transaction group %TX, transaction key VST, chart of accounts YCOA",
+        "Step 3: select all account assignments",
+        "Choose Review: the review page shows area, subarea and process",
+        "Sign out"
+      ],
+      "sha": "f9321ec63922ee99ab9402b39faab605a6025ccc"
+    },
+    {
+      "id": "tests/test_fiori_tc88_general_ledger_overview.py::test_general_ledger_overview",
+      "file": "tests/test_fiori_tc88_general_ledger_overview.py",
+      "path": "tests",
+      "name": "TC-88 General Ledger Overview",
+      "description": "Filter the General Ledger Overview by USD, 31 December of this year, company code 1710, ledger 0L and financial statement version 1799, and check the G/L Account Balance card and the quick links.",
+      "tags": [],
+      "steps": [
+        "Log in as the test user",
+        "Open the app 'General Ledger Overview'",
+        "Set the filters: USD, key date 31 Dec of this year, company code 1710, ledger 0L, FSV 1799",
+        "The card 'G/L Account Balance' shows the groups Assets, Liability and Equity, PnL Result",
+        "The amounts are shown in USD",
+        "The quick links list is shown",
+        "Sign out"
+      ],
+      "sha": "51db767ebd784156b523f430de8d1221a4f5c710"
+    },
+    {
+      "id": "tests/test_fiori_tc91_display_chart_of_accounts.py::test_display_chart_of_accounts",
+      "file": "tests/test_fiori_tc91_display_chart_of_accounts.py",
+      "path": "tests",
+      "name": "TC-91 Display Chart of Accounts",
+      "description": "In Manage Chart of Accounts open financial statement version 1799 (with its Unassigned Accounts tab) and chart of accounts YCOA, switch to the Company Code View for 1710 and find account 11002080.",
+      "tags": [],
+      "steps": [
+        "Log in as the test user",
+        "Open the app 'Manage Chart of Accounts' and check its tabs",
+        "Filter the financial statement versions by ID 1799 and open its details",
+        "Open the Unassigned Accounts tab",
+        "Back to the list",
+        "Filter the charts of accounts by ID YCOA and open its details",
+        "Switch to the Company Code View for company code 1710",
+        "Filter account 11002080: it is displayed",
+        "Sign out"
+      ],
+      "sha": "b37fdb9176874f9c6ce2b68bb86cc1f06c92bc7b"
+    },
+    {
+      "id": "tests/test_fiori_tc93_reset_cleared_items.py::test_reset_cleared_items",
+      "file": "tests/test_fiori_tc93_reset_cleared_items.py",
+      "path": "tests",
+      "name": "TC-93 Reset Cleared Items",
+      "description": "Reset and reverse the first cleared line item of company code 1710 (clearing fiscal year this year, posting date first of this month) with reversal reason P1 and confirm the posting message. Changes data.",
+      "tags": [],
+      "steps": [
+        "Require data changes",
+        "Log in as the test user",
+        "Open the app 'Reset Cleared Items'",
+        "Filter: company code 1710, clearing fiscal year this year, posting date first day of this month",
+        "At least one line item is found",
+        "Select the first line item and choose 'Reset and Reverse'",
+        "Enter the reversal reason and confirm",
+        "The message 'Document ... was posted in company code 1710' is shown; confirm it",
+        "Sign out"
+      ],
+      "sha": "42503069ff281570a7d87c64c1c89ffd60b0d61a"
+    },
+    {
+      "id": "tests/test_fiori_tc94_display_journal_entries_t_account_view.py::test_display_journal_entries_in_t_account_view",
+      "file": "tests/test_fiori_tc94_display_journal_entries_t_account_view.py",
+      "path": "tests",
+      "name": "TC-94 Display Journal Entries in T-Account View",
+      "description": "Select journal entry 100000006 (fiscal year 2023, ledger 0L) in the T-account view, check its debit and credit sides and switch to the table view.",
+      "tags": [],
+      "steps": [
+        "Log in as the test user",
+        "Open the app 'Display Journal Entries - In T-Account View'",
+        "Enter journal entry 100000006, company code, fiscal year 2023 and ledger 0L",
+        "Select all items and choose Go",
+        "The T-account view shows the debit and credit side of the entry",
+        "Switch to the table view",
+        "Sign out"
+      ],
+      "sha": "869a61a3bca4485724885b8aec3267ae8acc87a9"
+    },
+    {
+      "id": "tests/test_placeholder.py::test_placeholder",
+      "file": "tests/test_placeholder.py",
+      "path": "tests",
+      "name": "Test placeholder",
+      "description": "",
+      "tags": [],
+      "steps": [],
+      "sha": "7255ac7b3c370e66d565f9c8fab43000553529ba"
+    },
+    {
+      "id": "tests/test_vehicle_quote_silver.py::test_vehicle_quote_silver",
+      "file": "tests/test_vehicle_quote_silver.py",
+      "path": "tests",
+      "name": "Test vehicle quote silver",
+      "description": "",
+      "tags": [],
+      "steps": [],
+      "sha": "7f77ed93331dbd5bb8e488993b8ed530c0aa00a8"
+    }
+  ]
+}
