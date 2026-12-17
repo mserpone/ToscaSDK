@@ -58,7 +58,8 @@ def login(tb):
 
 def open_app(page, app_name):
     """Find an app with the shell search and open it."""
-    page.element(id="searchFieldInShell-input").click()
+    # The search is behind an icon (scan: link id "sf", aria-label "Open Search"); click it first.
+    page.link(id="sf", tag="A").click()
     page.textbox(id="searchFieldInShell-input-inner").input(app_name)
     page.element(text=app_name, visible=True, index=1).click()
 
@@ -70,6 +71,7 @@ def choose_go(page):
 
 def sign_out(page):
     """Sign out of the launchpad. The browser is closed by the SDK when the test ends."""
-    page.element(id="userActionsMenuHeaderButton").click()
+    # The user menu is the "Me Area" link (scan: id "meAreaHeaderButton").
+    page.link(id="meAreaHeaderButton", tag="A").click()
     page.element(text="Sign Out", visible=True, index=1).click()
     page.element(css="button:has-text('OK')", visible=True, index=1).click()

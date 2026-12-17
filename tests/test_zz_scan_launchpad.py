@@ -28,12 +28,21 @@ def _results_dir():
 def test_scan_launchpad_home(tb):
     page = login(tb)
     lines = []
-    for label, call in (("tb.scan()", lambda: tb.scan()),
-                        ("page.scan()", lambda: page.scan())):
+    name = f"scan_launchpad_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.txt"
+    path = os.path.join(_results_dir(), name)
+
+    def snap(label):
         try:
-            lines.append(f"### {label}\n{call()}\n")
+            lines.append(f"### {label}\n{tb.scan()}\n")
         except Exception:
             lines.append(f"### {label} failed\n{traceback.format_exc()}\n")
-    name = f"scan_launchpad_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.txt"
-    with open(os.path.join(_results_dir(), name), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        with open(path, "w", encoding="utf-8") as f:  # saved after each step, so a later failure keeps these
+            f.write("\n".join(lines))
+
+    snap("1 home page")
+    page.link(id="sf", tag="A").click()
+    snap("2 after clicking Open Search")
+    page.textbox(id="searchFieldInShell-input-inner").input("Display Document Flow")
+    snap("3 after typing the app name")
+    page.link(id="meAreaHeaderButton", tag="A").click()
+    snap("4 after clicking Me Area")
