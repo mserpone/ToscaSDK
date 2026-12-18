@@ -152,6 +152,653 @@
       "sha": "7255ac7b3c370e66d565f9c8fab43000553529ba"
     },
     {
+      "id": "tests/test_triserv_tc278_automobile_quote_happy_path.py::test_automobile_quote_happy_path",
+      "file": "tests/test_triserv_tc278_automobile_quote_happy_path.py",
+      "path": "tests",
+      "name": "TC-278 E2E - Automobile quote happy path",
+      "description": "Create and send a quote for an automobile through all five tabs.",
+      "tags": [],
+      "steps": [
+        "Run happy path"
+      ],
+      "sha": "e8fe4c19728efb39fb3ad4876195e2491812a520"
+    },
+    {
+      "id": "tests/test_triserv_tc279_vehicle_data_engine_performance_non_numeric.py::test_vehicle_data_engine_performance_non_numeric",
+      "file": "tests/test_triserv_tc279_vehicle_data_engine_performance_non_numeric.py",
+      "path": "tests",
+      "name": "TC-279 Vehicle Data - Engine Performance non-numeric",
+      "description": "Reject non-numeric Engine Performance values.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter 'abc' in Engine Performance and move focus to the next field: Validation error is shown",
+        "Enter '12.5' in Engine Performance and move focus to the next field: Validation error is shown",
+        "Enter '-10' in Engine Performance and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "e4f3e052208792f4512680a1dd473bb6abb9b195"
+    },
+    {
+      "id": "tests/test_triserv_tc280_vehicle_data_fields_per_vehicle_type.py::test_vehicle_data_fields_per_vehicle_type",
+      "file": "tests/test_triserv_tc280_vehicle_data_fields_per_vehicle_type.py",
+      "path": "tests",
+      "name": "TC-280 Vehicle Data - Fields per vehicle type",
+      "description": "Only relevant fields are shown for each vehicle type.",
+      "tags": [],
+      "steps": [],
+      "sha": "5dc638df5d5caf98c55b03ef093c3ebc4bc46c13"
+    },
+    {
+      "id": "tests/test_triserv_tc281_product_data_start_date_valid.py::test_product_data_start_date_valid",
+      "file": "tests/test_triserv_tc281_product_data_start_date_valid.py",
+      "path": "tests",
+      "name": "TC-281 Product Data - Start Date valid",
+      "description": "A start date two months ahead is accepted.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Vehicle and Insurant Data and click Next to Enter Product Data",
+        "Enter 'today + 2 months' in Start Date and move focus to the next field: Value accepted; no validation error is shown",
+        "Report known"
+      ],
+      "sha": "2e732a8c021861eab3dd608a45ec0360d1303a68"
+    },
+    {
+      "id": "tests/test_triserv_tc282_price_option_no_plan_selected.py::test_price_option_no_plan_selected",
+      "file": "tests/test_triserv_tc282_price_option_no_plan_selected.py",
+      "path": "tests",
+      "name": "TC-282 Price Option - No plan selected",
+      "description": "A plan must be chosen before continuing.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-3 with valid data and open Select Price Option",
+        "Click Next without selecting a plan: the user cannot complete the quote; counter stays at 1"
+      ],
+      "sha": "38631f6ff4a7208d0deb8ac922b9510380c76776"
+    },
+    {
+      "id": "tests/test_triserv_tc283_send_quote_weak_password.py::test_send_quote_weak_password",
+      "file": "tests/test_triserv_tc283_send_quote_weak_password.py",
+      "path": "tests",
+      "name": "TC-283 Send Quote - Weak password",
+      "description": "Password must meet complexity rules.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter 'abc' in Password and move focus to the next field: Validation error is shown",
+        "Enter 'password' in Password and move focus to the next field: Validation error is shown",
+        "Enter '12345678' in Password and move focus to the next field: Validation error is shown",
+        "Enter 'Test1234!' in Password and move focus to the next field: Value accepted; no validation error is shown",
+        "Report known"
+      ],
+      "sha": "2fd478826496e410728d63f5bbd1e13e4d151180"
+    },
+    {
+      "id": "tests/test_triserv_tc284_product_data_dropdown_selections.py::test_product_data_dropdown_selections",
+      "file": "tests/test_triserv_tc284_product_data_dropdown_selections.py",
+      "path": "tests",
+      "name": "TC-284 Product Data - Dropdown selections",
+      "description": "Insurance Sum, Merit Rating and Damage Insurance can be selected.",
+      "tags": [],
+      "steps": [
+        "Complete Vehicle and Insurant Data and click Next to Enter Product Data",
+        "Select Insurance Sum 5.000.000,00",
+        "Select Merit Rating Bonus 1",
+        "Select Damage Insurance Full Coverage: the counter reflects the completed fields"
+      ],
+      "sha": "4cb0c52a780cb421185d92dc3853d81d425445f4"
+    },
+    {
+      "id": "tests/test_triserv_tc285_vehicle_data_date_of_manufacture_in_future.py::test_vehicle_data_date_of_manufacture_in_future",
+      "file": "tests/test_triserv_tc285_vehicle_data_date_of_manufacture_in_future.py",
+      "path": "tests",
+      "name": "TC-285 Vehicle Data - Date of Manufacture in future",
+      "description": "Date of Manufacture must be in the past.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter 'tomorrow's date' in Date of Manufacture and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "321004fca333674bdf2852cc00ea4471010249f6"
+    },
+    {
+      "id": "tests/test_triserv_tc286_insurant_data_required_fields_empty.py::test_insurant_data_required_fields_empty",
+      "file": "tests/test_triserv_tc286_insurant_data_required_fields_empty.py",
+      "path": "tests",
+      "name": "TC-286 Insurant Data - Required fields empty",
+      "description": "Next with empty required fields is flagged.",
+      "tags": [],
+      "steps": [
+        "Complete Enter Vehicle Data with valid values and click Next",
+        "Click Next without entering data",
+        "Check the tab counter: it shows the number of missing required fields",
+        "Required fields are highlighted"
+      ],
+      "sha": "2e4f6061fd6453cb5043626d46c9b2248697b76f"
+    },
+    {
+      "id": "tests/test_triserv_tc287_price_option_price_recalculates_with_input.py::test_price_option_price_recalculates_with_input",
+      "file": "tests/test_triserv_tc287_price_option_price_recalculates_with_input.py",
+      "path": "tests",
+      "name": "TC-287 Price Option - Price recalculates with input",
+      "description": "Prices change when the vehicle list price changes.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-3 with List Price 35000, open Select Price Option and note the Silver price",
+        "Go back to Enter Vehicle Data and change List Price to 90000",
+        "Return to Select Price Option: the Silver price is higher than before"
+      ],
+      "sha": "36b58fca02fc6933b373be485f56fdf8cc05da22"
+    },
+    {
+      "id": "tests/test_triserv_tc288_send_quote_confirm_password_mismatch.py::test_send_quote_confirm_password_mismatch",
+      "file": "tests/test_triserv_tc288_send_quote_confirm_password_mismatch.py",
+      "path": "tests",
+      "name": "TC-288 Send Quote - Confirm Password mismatch",
+      "description": "Password and Confirm Password must match.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter Password Test1234!: value accepted",
+        "Enter Confirm Password Test1234?: a mismatch error is shown",
+        "Click Send: the quote is not sent"
+      ],
+      "sha": "b1853ccea5e7d76ab8fea652dc0fab21fe2af8bf"
+    },
+    {
+      "id": "tests/test_triserv_tc289_truck_quote_happy_path.py::test_truck_quote_happy_path",
+      "file": "tests/test_triserv_tc289_truck_quote_happy_path.py",
+      "path": "tests",
+      "name": "TC-289 E2E - Truck quote happy path",
+      "description": "Create and send a quote for a truck.",
+      "tags": [],
+      "steps": [
+        "Run happy path"
+      ],
+      "sha": "4fcd00c38f779a68fd82752f6d2fffb007a005f7"
+    },
+    {
+      "id": "tests/test_triserv_tc290_product_data_optional_products.py::test_product_data_optional_products",
+      "file": "tests/test_triserv_tc290_product_data_optional_products.py",
+      "path": "tests",
+      "name": "TC-290 Product Data - Optional Products",
+      "description": "Optional products can be selected.",
+      "tags": [],
+      "steps": [
+        "Complete Vehicle and Insurant Data and click Next to Enter Product Data",
+        "Check Euro Protection and Legal Defense Insurance: both checkboxes remain checked",
+        "Complete the tab and open Select Price Option: prices include the optional products"
+      ],
+      "sha": "bd5091bcc09bf0bdf99cd3095f81c1f712511f4f"
+    },
+    {
+      "id": "tests/test_triserv_tc291_vehicle_data_date_of_manufacture_invalid_format.py::test_vehicle_data_date_of_manufacture_invalid_format",
+      "file": "tests/test_triserv_tc291_vehicle_data_date_of_manufacture_invalid_format.py",
+      "path": "tests",
+      "name": "TC-291 Vehicle Data - Date of Manufacture invalid format",
+      "description": "Date must use MM/DD/YYYY.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter '2020-06-15' in Date of Manufacture and move focus to the next field: Validation error is shown",
+        "Enter '31/12/2020' in Date of Manufacture and move focus to the next field: Validation error is shown",
+        "Enter '06/15/2020' in Date of Manufacture and move focus to the next field: Value accepted; no validation error is shown",
+        "Report known"
+      ],
+      "sha": "0ada691ea5c82c602ae8a18f3d7cb1d676e0fc0b"
+    },
+    {
+      "id": "tests/test_triserv_tc292_insurant_data_name_with_digits_symbols.py::test_insurant_data_name_with_digits_symbols",
+      "file": "tests/test_triserv_tc292_insurant_data_name_with_digits_symbols.py",
+      "path": "tests",
+      "name": "TC-292 Insurant Data - Name with digits/symbols",
+      "description": "First and Last Name reject digits and symbols.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Enter Vehicle Data and click Next",
+        "Enter 'John3' in First Name and move focus to the next field: Validation error is shown",
+        "Enter 'J@hn' in First Name and move focus to the next field: Validation error is shown",
+        "Enter 'John' in First Name and move focus to the next field: Value accepted; no validation error is shown",
+        "Report known"
+      ],
+      "sha": "64ca30b4405b9aabbc5992d2f72ec9607e7799ff"
+    },
+    {
+      "id": "tests/test_triserv_tc293_price_option_download_quote_pdf.py::test_price_option_download_quote_pdf",
+      "file": "tests/test_triserv_tc293_price_option_download_quote_pdf.py",
+      "path": "tests",
+      "name": "TC-293 Price Option - Download Quote PDF",
+      "description": "A PDF of the quote can be downloaded.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-3 and select a plan on Select Price Option",
+        "Click Download Quote: a PDF file is downloaded"
+      ],
+      "sha": "df096fe81deaec61d33253a6d400efb39b3bbbcb"
+    },
+    {
+      "id": "tests/test_triserv_tc294_send_quote_send_with_valid_data.py::test_send_quote_send_with_valid_data",
+      "file": "tests/test_triserv_tc294_send_quote_send_with_valid_data.py",
+      "path": "tests",
+      "name": "TC-294 Send Quote - Send with valid data",
+      "description": "Quote is sent when all data is valid.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter e-mail, phone, username, password and confirm password: the counter shows 0",
+        "Click Send: the 'Sending e-mail success!' dialog is displayed",
+        "Click OK: the user returns to the home page"
+      ],
+      "sha": "3587f708805f3dac24d48f9f1155ab5559446d4f"
+    },
+    {
+      "id": "tests/test_triserv_tc295_motorcycle_quote_happy_path.py::test_motorcycle_quote_happy_path",
+      "file": "tests/test_triserv_tc295_motorcycle_quote_happy_path.py",
+      "path": "tests",
+      "name": "TC-295 E2E - Motorcycle quote happy path",
+      "description": "Create and send a quote for a motorcycle.",
+      "tags": [],
+      "steps": [
+        "Run happy path"
+      ],
+      "sha": "6dcf1652daab8a94c58c021983097ffc40852004"
+    },
+    {
+      "id": "tests/test_triserv_tc296_price_option_price_table_displayed.py::test_price_option_price_table_displayed",
+      "file": "tests/test_triserv_tc296_price_option_price_table_displayed.py",
+      "path": "tests",
+      "name": "TC-296 Price Option - Price table displayed",
+      "description": "All four plans are shown with their details.",
+      "tags": [],
+      "steps": [
+        "Complete tabs 1-3 and open the Select Price Option tab: Silver, Gold, Platinum and Ultimate are displayed",
+        "Review each column: price per year, online claim, claims discount and worldwide cover are shown"
+      ],
+      "sha": "8c9584a302ce3546a1739ef3d07e954a4d994693"
+    },
+    {
+      "id": "tests/test_triserv_tc297_send_quote_invalid_email.py::test_send_quote_invalid_email",
+      "file": "tests/test_triserv_tc297_send_quote_invalid_email.py",
+      "path": "tests",
+      "name": "TC-297 Send Quote - Invalid e-mail",
+      "description": "E-Mail must be a valid address.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter 'john@' in E-Mail and move focus to the next field: Validation error is shown",
+        "Enter 'john.doe.com' in E-Mail and move focus to the next field: Validation error is shown",
+        "Enter '@x.com' in E-Mail and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "ac2e7014bbafd7f5d14e1f617f666adca94bb008"
+    },
+    {
+      "id": "tests/test_triserv_tc298_insurant_data_date_of_birth_minimum_age.py::test_insurant_data_date_of_birth_minimum_age",
+      "file": "tests/test_triserv_tc298_insurant_data_date_of_birth_minimum_age.py",
+      "path": "tests",
+      "name": "TC-298 Insurant Data - Date of Birth minimum age",
+      "description": "Insurant must be at least 18.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Enter Vehicle Data and click Next",
+        "Enter 'date exactly 18 years ago' in Date of Birth and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter 'date 18 years ago + 1 day' in Date of Birth and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "4f8ea899d66ae9958ec2c867c9285ebcec70f525"
+    },
+    {
+      "id": "tests/test_triserv_tc299_vehicle_data_number_of_seats_range.py::test_vehicle_data_number_of_seats_range",
+      "file": "tests/test_triserv_tc299_vehicle_data_number_of_seats_range.py",
+      "path": "tests",
+      "name": "TC-299 Vehicle Data - Number of Seats range",
+      "description": "Number of Seats accepts only listed options.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile: Enter Vehicle Data is displayed",
+        "Select the first option in Number of Seats: value accepted",
+        "Select the last option in Number of Seats: value accepted",
+        "Free text cannot be typed into the field: it is a drop-down list"
+      ],
+      "sha": "2f8aaed74da208e9d1fe7043950fdbb1b0944ec2"
+    },
+    {
+      "id": "tests/test_triserv_tc301_camper_quote_happy_path.py::test_camper_quote_happy_path",
+      "file": "tests/test_triserv_tc301_camper_quote_happy_path.py",
+      "path": "tests",
+      "name": "TC-301 E2E - Camper quote happy path",
+      "description": "Create and send a quote for a camper.",
+      "tags": [],
+      "steps": [
+        "Run happy path"
+      ],
+      "sha": "6c295eb3b26456ee588692ae98188463b73a0272"
+    },
+    {
+      "id": "tests/test_triserv_tc302_insurant_data_date_of_birth_maximum_age.py::test_insurant_data_date_of_birth_maximum_age",
+      "file": "tests/test_triserv_tc302_insurant_data_date_of_birth_maximum_age.py",
+      "path": "tests",
+      "name": "TC-302 Insurant Data - Date of Birth maximum age",
+      "description": "Insurant must not be older than 70.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Enter Vehicle Data and click Next",
+        "Enter 'date exactly 70 years ago' in Date of Birth and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter 'date 71 years ago' in Date of Birth and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "6bb023ecdd653553d8d740dcf30c830ec91339ed"
+    },
+    {
+      "id": "tests/test_triserv_tc303_send_quote_invalid_phone.py::test_send_quote_invalid_phone",
+      "file": "tests/test_triserv_tc303_send_quote_invalid_phone.py",
+      "path": "tests",
+      "name": "TC-303 Send Quote - Invalid phone",
+      "description": "Phone must be numeric with valid length.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter 'abc123' in Phone and move focus to the next field: Validation error is shown",
+        "Enter '12' in Phone and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "4d1aea277a66ff4fcfaba66a6ea463bb6728d483"
+    },
+    {
+      "id": "tests/test_triserv_tc304_vehicle_data_list_price_boundaries.py::test_vehicle_data_list_price_boundaries",
+      "file": "tests/test_triserv_tc304_vehicle_data_list_price_boundaries.py",
+      "path": "tests",
+      "name": "TC-304 Vehicle Data - List Price boundaries",
+      "description": "Check List Price ($) limits.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter '500' in List Price and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '499' in List Price and move focus to the next field: Validation error is shown",
+        "Enter '100000' in List Price and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '100001' in List Price and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "7fbf9dc5759fa587a8c0fe7bab85057c6705d3f6"
+    },
+    {
+      "id": "tests/test_triserv_tc305_general_page_refresh_mid_flow.py::test_general_page_refresh_mid_flow",
+      "file": "tests/test_triserv_tc305_general_page_refresh_mid_flow.py",
+      "path": "tests",
+      "name": "TC-305 General - Page refresh mid-flow",
+      "description": "Refreshing partway through is handled cleanly.",
+      "tags": [],
+      "steps": [
+        "Complete Vehicle and Insurant Data and open Enter Product Data",
+        "Press F5 to refresh: the page reloads without errors",
+        "Check previously entered tabs: data is either kept or reset consistently"
+      ],
+      "sha": "8f3ba317a57fef9d9d029efbcf3d198ec9d17844"
+    },
+    {
+      "id": "tests/test_triserv_tc306_insurant_data_zip_code_validation.py::test_insurant_data_zip_code_validation",
+      "file": "tests/test_triserv_tc306_insurant_data_zip_code_validation.py",
+      "path": "tests",
+      "name": "TC-306 Insurant Data - Zip Code validation",
+      "description": "Zip Code must be numeric and within allowed length.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Enter Vehicle Data and click Next",
+        "Enter '123' in Zip Code and move focus to the next field: Validation error is shown",
+        "Enter '1234' in Zip Code and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '12345678' in Zip Code and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '123456789' in Zip Code and move focus to the next field: Validation error is shown",
+        "Enter '84A21' in Zip Code and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "51ba93e0750a9e67c083788fb5fbb067b04c92bf"
+    },
+    {
+      "id": "tests/test_triserv_tc307_send_quote_username_rules.py::test_send_quote_username_rules",
+      "file": "tests/test_triserv_tc307_send_quote_username_rules.py",
+      "path": "tests",
+      "name": "TC-307 Send Quote - Username rules",
+      "description": "Username length and allowed characters.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete tabs 1-4 with valid values (select Silver) and click Next to Send Quote",
+        "Enter 'abcd' in Username and move focus to the next field: Validation error is shown",
+        "Enter 'abcde' in Username and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter 'user name' in Username and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "468b40d95d2687800900a5b71837245acfab4216"
+    },
+    {
+      "id": "tests/test_triserv_tc308_navigation_next_prev_retains_data.py::test_navigation_next_prev_retains_data",
+      "file": "tests/test_triserv_tc308_navigation_next_prev_retains_data.py",
+      "path": "tests",
+      "name": "TC-308 Navigation - Next/Prev retains data",
+      "description": "Data entered on a tab is kept when moving forward and back.",
+      "tags": [],
+      "steps": [
+        "Fill Enter Vehicle Data with valid values",
+        "Click Next: Enter Insurant Data is displayed",
+        "Click Prev: Enter Vehicle Data is displayed",
+        "Review all vehicle fields: all previously entered values are still populated"
+      ],
+      "sha": "6b16542726325ec5539b4c6d271fc7cbfb12558a"
+    },
+    {
+      "id": "tests/test_triserv_tc309_vehicle_data_annual_mileage_boundaries.py::test_vehicle_data_annual_mileage_boundaries",
+      "file": "tests/test_triserv_tc309_vehicle_data_annual_mileage_boundaries.py",
+      "path": "tests",
+      "name": "TC-309 Vehicle Data - Annual Mileage boundaries",
+      "description": "Check Annual Mileage (mi) limits.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter '100' in Annual Mileage and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '99' in Annual Mileage and move focus to the next field: Validation error is shown",
+        "Enter '100000' in Annual Mileage and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '100001' in Annual Mileage and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "f7e6b73fc082891e93d0b866c33f9aece3eaa462"
+    },
+    {
+      "id": "tests/test_triserv_tc310_insurant_data_hobbies_multi_select.py::test_insurant_data_hobbies_multi_select",
+      "file": "tests/test_triserv_tc310_insurant_data_hobbies_multi_select.py",
+      "path": "tests",
+      "name": "TC-310 Insurant Data - Hobbies multi-select",
+      "description": "Several hobbies can be selected and deselected.",
+      "tags": [],
+      "steps": [
+        "Complete Enter Vehicle Data with valid values and click Next",
+        "Check Speeding and Skydiving: both checkboxes are checked",
+        "Uncheck Speeding: only Skydiving remains checked"
+      ],
+      "sha": "39ace7437e6ed6f4e97d805f8880622098d67cd2"
+    },
+    {
+      "id": "tests/test_triserv_tc311_navigation_tab_counter_tracks_missing_fields.py::test_navigation_tab_counter_tracks_missing_fields",
+      "file": "tests/test_triserv_tc311_navigation_tab_counter_tracks_missing_fields.py",
+      "path": "tests",
+      "name": "TC-311 Navigation - Tab counter tracks missing fields",
+      "description": "Tab counter decrements as required fields are filled.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile: the Vehicle Data counter shows the number of required fields",
+        "Fill one required field: the counter decreases by 1",
+        "Fill the remaining required fields: the counter shows 0 and the tab indicator turns green"
+      ],
+      "sha": "da38eac31774729f466fbe33f2e5b17873190c81"
+    },
+    {
+      "id": "tests/test_triserv_tc312_vehicle_data_license_plate_invalid_input.py::test_vehicle_data_license_plate_invalid_input",
+      "file": "tests/test_triserv_tc312_vehicle_data_license_plate_invalid_input.py",
+      "path": "tests",
+      "name": "TC-312 Vehicle Data - License Plate invalid input",
+      "description": "Reject over-long or special-character plate numbers.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter 'ABCDEFGHIJKL' in License Plate Number and move focus to the next field: Validation error is shown",
+        "Enter 'AB#12!' in License Plate Number and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "10e416e10e39ffc8549ef605e38528d227d12fba"
+    },
+    {
+      "id": "tests/test_triserv_tc313_insurant_data_website_invalid_url.py::test_insurant_data_website_invalid_url",
+      "file": "tests/test_triserv_tc313_insurant_data_website_invalid_url.py",
+      "path": "tests",
+      "name": "TC-313 Insurant Data - Website invalid URL",
+      "description": "Optional Website field still validates format.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Enter Vehicle Data and click Next",
+        "Enter 'www' in Website and move focus to the next field: Validation error is shown",
+        "Enter 'http:/bad' in Website and move focus to the next field: Validation error is shown",
+        "Enter 'https://example.com' in Website and move focus to the next field: Value accepted; no validation error is shown",
+        "Report known"
+      ],
+      "sha": "50ac928c902d163049992a7c955dbf21b0a1388d"
+    },
+    {
+      "id": "tests/test_triserv_tc314_navigation_jump_to_send_quote_with_incomplete_data.py::test_navigation_jump_to_send_quote_with_incomplete_data",
+      "file": "tests/test_triserv_tc314_navigation_jump_to_send_quote_with_incomplete_data.py",
+      "path": "tests",
+      "name": "TC-314 Navigation - Jump to Send Quote with incomplete data",
+      "description": "Quote cannot be sent when earlier tabs are incomplete.",
+      "tags": [],
+      "steps": [
+        "Open Automobile and click the Send Quote tab header directly: Vehicle Data still shows missing fields",
+        "Fill Send Quote with valid values and click Send: the quote is not sent"
+      ],
+      "sha": "84c13aa182441650ae4ff5eaf95768289b2fb16b"
+    },
+    {
+      "id": "tests/test_triserv_tc315_vehicle_data_truck_payload_boundaries.py::test_vehicle_data_truck_payload_boundaries",
+      "file": "tests/test_triserv_tc315_vehicle_data_truck_payload_boundaries.py",
+      "path": "tests",
+      "name": "TC-315 Vehicle Data - Truck Payload boundaries",
+      "description": "Check Payload (kg) limits for Truck.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Truck",
+        "Enter '1' in Payload and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '0' in Payload and move focus to the next field: Validation error is shown",
+        "Enter '1000' in Payload and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '1001' in Payload and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "d41ec5819c4ffca3e0430dc4d3d5c643901e0741"
+    },
+    {
+      "id": "tests/test_triserv_tc316_insurant_data_picture_upload.py::test_insurant_data_picture_upload",
+      "file": "tests/test_triserv_tc316_insurant_data_picture_upload.py",
+      "path": "tests",
+      "name": "TC-316 Insurant Data - Picture upload",
+      "description": "An image can be attached.",
+      "tags": [],
+      "steps": [
+        "Complete Enter Vehicle Data with valid values and click Next to Enter Insurant Data",
+        "Click Open next to Picture and choose the JPG: the file dialog closes",
+        "Check the Picture field: the selected file name is displayed"
+      ],
+      "sha": "0634dda7072861bcb163b48b9829e5fd1097d29b"
+    },
+    {
+      "id": "tests/test_triserv_tc317_vehicle_data_make_dropdown_options.py::test_vehicle_data_make_dropdown_options",
+      "file": "tests/test_triserv_tc317_vehicle_data_make_dropdown_options.py",
+      "path": "tests",
+      "name": "TC-317 Vehicle Data - Make dropdown options",
+      "description": "Make dropdown lists all manufacturers.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile: Enter Vehicle Data is displayed",
+        "Open the Make dropdown: all supported makes are listed (Audi ... Volvo)",
+        "Select Toyota: Toyota is shown as the selected value"
+      ],
+      "sha": "050f3adcecaa795100d9fdf7920740f99aec4d70"
+    },
+    {
+      "id": "tests/test_triserv_tc318_vehicle_data_truck_total_weight_boundaries.py::test_vehicle_data_truck_total_weight_boundaries",
+      "file": "tests/test_triserv_tc318_vehicle_data_truck_total_weight_boundaries.py",
+      "path": "tests",
+      "name": "TC-318 Vehicle Data - Truck Total Weight boundaries",
+      "description": "Check Total Weight (kg) limits for Truck.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Truck",
+        "Enter '100' in Total Weight and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '99' in Total Weight and move focus to the next field: Validation error is shown",
+        "Enter '50000' in Total Weight and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '50001' in Total Weight and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "4c615b3ffcb1c75038d398588943d8bebf8e2778"
+    },
+    {
+      "id": "tests/test_triserv_tc319_product_data_start_date_less_than_one_month_ahead.py::test_product_data_start_date_less_than_one_month_ahead",
+      "file": "tests/test_triserv_tc319_product_data_start_date_less_than_one_month_ahead.py",
+      "path": "tests",
+      "name": "TC-319 Product Data - Start Date less than one month ahead",
+      "description": "Start Date must be at least one month in the future.",
+      "tags": [],
+      "steps": [
+        "Open the app, click Automobile, complete Vehicle and Insurant Data and click Next to Enter Product Data",
+        "Enter 'today' in Start Date and move focus to the next field: Validation error is shown",
+        "Enter 'today + 29 days' in Start Date and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "10d67f52068d72f97cede53fbd9b86a7dffaef1a"
+    },
+    {
+      "id": "tests/test_triserv_tc320_vehicle_data_engine_performance_lower_boundary.py::test_vehicle_data_engine_performance_lower_boundary",
+      "file": "tests/test_triserv_tc320_vehicle_data_engine_performance_lower_boundary.py",
+      "path": "tests",
+      "name": "TC-320 Vehicle Data - Engine Performance lower boundary",
+      "description": "Check minimum allowed value for Engine Performance (kW).",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter '1' in Engine Performance and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '0' in Engine Performance and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "527fff2e4b3e45f0bdaa005bacda68939f26d40e"
+    },
+    {
+      "id": "tests/test_triserv_tc321_vehicle_data_motorcycle_cylinder_capacity_boundaries.py::test_vehicle_data_motorcycle_cylinder_capacity_boundaries",
+      "file": "tests/test_triserv_tc321_vehicle_data_motorcycle_cylinder_capacity_boundaries.py",
+      "path": "tests",
+      "name": "TC-321 Vehicle Data - Motorcycle Cylinder Capacity boundaries",
+      "description": "Check Cylinder Capacity (ccm) limits.",
+      "tags": [],
+      "steps": [
+        "Open the app and click Motorcycle",
+        "Enter '1' in Cylinder Capacity and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '0' in Cylinder Capacity and move focus to the next field: Validation error is shown",
+        "Enter '2000' in Cylinder Capacity and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '2001' in Cylinder Capacity and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "9995e254a2c5f43009bd830a1d395beac998adf8"
+    },
+    {
+      "id": "tests/test_triserv_tc322_vehicle_data_engine_performance_upper_boundary.py::test_vehicle_data_engine_performance_upper_boundary",
+      "file": "tests/test_triserv_tc322_vehicle_data_engine_performance_upper_boundary.py",
+      "path": "tests",
+      "name": "TC-322 Vehicle Data - Engine Performance upper boundary",
+      "description": "Check maximum allowed value for Engine Performance (kW).",
+      "tags": [],
+      "steps": [
+        "Open the app and click Automobile",
+        "Enter '2000' in Engine Performance and move focus to the next field: Value accepted; no validation error is shown",
+        "Enter '2001' in Engine Performance and move focus to the next field: Validation error is shown",
+        "Report known"
+      ],
+      "sha": "ee03054bddbc56ee6f50a1c2ff092e2e3e8c2442"
+    },
+    {
       "id": "tests/test_vehicle_quote_silver.py::test_vehicle_quote_silver",
       "file": "tests/test_vehicle_quote_silver.py",
       "path": "tests",
